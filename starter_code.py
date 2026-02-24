@@ -13,61 +13,28 @@ import random
 # ============================================================================
 
 def linear_search(data, target):
-    """
-    Search for target in data using linear search.
-    
-    Linear search checks each element sequentially until finding the target
-    or reaching the end of the list.
-    
-    Args:
-        data (list): List to search (can be sorted or unsorted)
-        target: Item to find
-    
-    Returns:
-        int: Index of target if found, -1 if not found
-    
-    Time Complexity: O(n) - must check up to n elements
-    Space Complexity: O(1) - uses constant extra space
-    
-    Example:
-        linear_search([5, 2, 8, 1, 9], 8) returns 2
-        linear_search([5, 2, 8, 1, 9], 7) returns -1
-    """
-    # TODO: Implement linear search that loops through each element and returns its index if found and -1 if not found.
-    
-    pass # Delete pass and write your code here
-
+    for i, value in enumerate(data):
+        if value == target:
+            return i # Returns the number if it's found
+    return -1 # If the number isnt found, it returns -1
 
 # ============================================================================
 # PART 2: Binary Search (Iterative)
 # ============================================================================
 
 def binary_search_iterative(data, target):
-    """
-    Search for target in SORTED data using iterative binary search.
-    
-    Binary search repeatedly divides the search space in half by comparing
-    the target to the middle element.
-    
-    Args:
-        data (list): SORTED list to search
-        target: Item to find
-    
-    Returns:
-        int: Index of target if found, -1 if not found
-    
-    Time Complexity: O(log n) - divides search space in half each iteration
-    Space Complexity: O(1) - uses constant extra space
-    
-    IMPORTANT: This only works on SORTED data!
-    
-    Example:
-        binary_search_iterative([1, 2, 5, 8, 9], 8) returns 3
-        binary_search_iterative([1, 2, 5, 8, 9], 7) returns -1
-    """
-    # TODO: Implement iterative binary search that uses iteration to find the target. Return the index if found and -1 if not found.
-    
-    pass # Delete pass and write your code here
+    left = 0
+    right = len(data) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if data[mid] == target:
+            return mid # This is where the number is found
+        elif data[mid] < target:
+            left = mid + 1 # This searches the right half
+        else:
+            right = mid - 1 # This searches the left half
+    return -1 # If the number isnt found, it returns -1
 
 
 # ============================================================================
@@ -75,38 +42,26 @@ def binary_search_iterative(data, target):
 # ============================================================================
 
 def binary_search_recursive(data, target, left=None, right=None):
-    """
-    Search for target in SORTED data using recursive binary search.
-    
-    This is the recursive version of binary search, which naturally expresses
-    the divide-and-conquer approach.
-    
-    Args:
-        data (list): SORTED list to search
-        target: Item to find
-        left (int): Left boundary of search space (defaults to 0)
-        right (int): Right boundary of search space (defaults to len(data)-1)
-    
-    Returns:
-        int: Index of target if found, -1 if not found
-    
-    Time Complexity: O(log n)
-    Space Complexity: O(log n) - recursion call stack
-    
-    Example:
-        binary_search_recursive([1, 2, 5, 8, 9], 8) returns 3
-    """
-    # Handle default parameters on first call
+      # Handle default parameters on first call
     if left is None:
         left = 0
     if right is None:
         right = len(data) - 1
     
-    # TODO: Implement recursive binary search that uses recursion to find the target. Return the index if found and -1 if not found. Note that default parameters are already handled above.
+    if left > right: # Empty search space or not found
+        return -1
+    mid = (left + right) // 2 
 
+    if data[mid] == target: # Found the target
+        return mid
     
-    pass # Delete pass and write your code here
+    # Searches both halves recursively
+    if data[mid] < target:
+        return binary_search_recursive(data, target, mid + 1, right)
+    else:
+        return binary_search_recursive(data, target, left, mid - 1)
 
+ 
 
 # ============================================================================
 # BENCHMARKING & TESTING
@@ -285,6 +240,6 @@ if __name__ == "__main__":
     
     # test_search_correctness()
     # benchmark_all_datasets()
-    # analyze_preprocessing_costs()
+    analyze_preprocessing_costs()
     
     print("\n⚠ Uncomment the test functions in the main block to run benchmarks!")
